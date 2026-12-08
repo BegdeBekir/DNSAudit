@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dnsaudit"
+version = "1.0.0"
+description = "Audit the DNS servers inside the network: which zones they hand to anyone with AXFR, which accept unsigned dynamic updates (tested with a prerequisite-only UPDATE that cannot change anything), which resolve external names for anyone, and which BIND versions they run."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "BegdeBekir"}]
+keywords = ["pentest", "security", "network", "dns", "axfr", "zone-transfer", "dynamic-update", "bind", "recursion"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/BegdeBekir/DNSAudit"
+Issues = "https://github.com/BegdeBekir/DNSAudit/issues"
+
+[project.scripts]
+dnsaudit = "dnsaudit.cli:main"
+
+[tool.setuptools]
+packages = ["dnsaudit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
