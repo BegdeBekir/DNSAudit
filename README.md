@@ -4,6 +4,10 @@
 
 **Audit the DNS servers inside the network: which zones they hand to anyone with AXFR, which accept unsigned dynamic updates (tested with a prerequisite-only UPDATE that cannot change anything), which resolve external names for anyone, and which BIND versions they run.**
 
+![DNSAudit — a real run](docs/demo.svg)
+
+<sub>A real run, recorded for this README — where it ran is in the window title and under [Tested against](#tested-against).</sub>
+
 DNS is usually the first map of an internal network and, misconfigured, also a way to rewrite it. DNSAudit checks
 every server it is given (or finds with `--from`) for:
 
